@@ -1,0 +1,23 @@
+{
+  "name": "book-my-stay",
+  "version": "1.0.0",
+  "description": "A web aplication for browsing, booking, and mamaging hotel stays with a single and user friendly interface ",
+  "keywords": [
+    "booking",
+    "hotel",
+    "reservation"
+  ],
+  "author": "Dmitri",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon server.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  } 
+}
