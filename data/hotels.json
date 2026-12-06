@@ -1,0 +1,138 @@
+
+[
+  {
+    "id": 1,
+    "name": "Grand Palace Hotel",
+    "type": "Luxury",
+    "ratings": 4.8,
+    "city": "Mumbai",
+    "country": "India",
+    "price": 12000
+  },
+  {
+    "id": 2,
+    "name": "Seaside Resort & Spa",
+    "type": "Resort",
+    "ratings": 4.5,
+    "city": "Goa",
+    "country": "India",
+    "price": 8500
+  },
+  {
+    "id": 3,
+    "name": "Mountain View Lodge",
+    "type": "Boutique",
+    "ratings": 4.2,
+    "city": "Manali",
+    "country": "India",
+    "price": 5500
+  },
+  {
+    "id": 4,
+    "name": "Urban Stay Inn",
+    "type": "Budget",
+    "ratings": 3.9,
+    "city": "Bengaluru",
+    "country": "India",
+    "price": 2500
+  },
+  {
+    "id": 5,
+    "name": "Royal Heritage Palace",
+    "type": "Luxury",
+    "ratings": 4.9,
+    "city": "Jaipur",
+    "country": "India",
+    "price": 15000
+  },
+  {
+    "id": 6,
+    "name": "Green Valley Resort",
+    "type": "Resort",
+    "ratings": 4.6,
+    "city": "Lonavala",
+    "country": "India",
+    "price": 7200
+  },
+  {
+    "id": 7,
+    "name": "The Orchid Boutique",
+    "type": "Boutique",
+    "ratings": 4.3,
+    "city": "Pune",
+    "country": "India",
+    "price": 4800
+  },
+  {
+    "id": 8,
+    "name": "City Comfort Hotel",
+    "type": "Budget",
+    "ratings": 3.7,
+    "city": "Delhi",
+    "country": "India",
+    "price": 2200
+  },
+  {
+    "id": 9,
+    "name": "Ocean Pearl Resort",
+    "type": "Luxury",
+    "ratings": 4.7,
+    "city": "Kochi",
+    "country": "India",
+    "price": 11000
+  },
+  {
+    "id": 10,
+    "name": "Himalayan Retreat",
+    "type": "Resort",
+    "ratings": 4.4,
+    "city": "Shimla",
+    "country": "India",
+    "price": 6800
+  },
+  {
+    "id": 11,
+    "name": "Sunrise Residency",
+    "type": "Budget",
+    "ratings": 3.8,
+    "city": "Hyderabad",
+    "country": "India",
+    "price": 2800
+  },
+  {
+    "id": 12,
+    "name": "The Grand Regency",
+    "type": "Luxury",
+    "ratings": 4.6,
+    "city": "Chennai",
+    "country": "India",
+    "price": 9800
+  },
+  {
+    "id": 13,
+    "name": "Lakeview Boutique Stay",
+    "type": "Boutique",
+    "ratings": 4.5,
+    "city": "Udaipur",
+    "country": "India",
+    "price": 6200
+  },
+  {
+    "id": 14,
+    "name": "Palm Breeze Resort",
+    "type": "Resort",
+    "ratings": 4.1,
+    "city": "Alibaug",
+    "country": "India",
+    "price": 5900
+  },
+  {
+    "id": 15,
+    "name": "Metro Express Hotel",
+    "type": "Budget",
+    "ratings": 3.6,
+    "city": "Kolkata",
+    "country": "India",
+    "price": 1900
+  }
+]
