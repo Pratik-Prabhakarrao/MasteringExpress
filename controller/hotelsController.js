@@ -13,6 +13,11 @@ exports.getAllHotels = (req, res) => {
   });
 };
 
+exports.getHotelById = (req, res) => {
+  console.log(req.params);
+  res.send("APi called");
+};
+
 //create hotel route handler function || the code was used as callback funvtion after the route address as a route handler function
 exports.createHotel = (req, res) => {
   const newId = hotels[hotels.length - 1].id + 1; // calculating new Id
