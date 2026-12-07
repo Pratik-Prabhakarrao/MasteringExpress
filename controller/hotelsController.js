@@ -55,6 +55,13 @@ exports.updateHotel = (req, res) => {
   const id = +req.params.id;
   const hotelToUpdate = hotels.find((hotel) => hotel.id == id); //isolating the hotel object whose route parameter appeared
 
+  if (!hotelToUpdate) {
+    return res.status(404).json({
+      status: "fail",
+      message: "the hotel you are trying to delete does not exist",
+    });
+  }
+
   const body = req.body; // this is the hotel object sent by user
   const index = hotels.indexOf(hotelToUpdate); // pick the index of hotel to be updated
   const updatedHotel = Object.assign(hotelToUpdate, body); // common value from second object will be overwriten in the first object
@@ -71,4 +78,29 @@ exports.updateHotel = (req, res) => {
   });
 };
 
+//DELETE : Deleting the hotel based on the hotel ID
+exports.deleteHotel = (req, res) => {
+  const id = +req.params.id;
+  const hotelToDelete = hotels.find((hotel) => hotel.id == id);
+
+  if (!hotelToDelete) {
+    return res.status(404).json({
+      status: fail,
+      message: "the hotel dosen't exist",
+    });
+  }
+
+  const index = hotels.indexOf(hotelToDelete);
+
+  hotels.splice(index, 1); // delete from the local copy
+
+  fs.writeFile("./data/hotels.json", JSON.stringify(hotels), () => {
+    res.status(204).json({
+      status: "success",
+      data: {
+        hotel: hotelToDelete,
+      },
+    });
+  });
+};
 // module.exports = { createHotel }; // or we can

@@ -17,4 +17,7 @@ app.post("/api/v1/hotels", hotelsController.createHotel);
 // Patch: Request(localhost:3000/api/v1/hotels/:id)
 app.patch("/api/v1/hotels/:id", hotelsController.updateHotel);
 
+//DELETE:Request(localhost:3000/api/v1/hotels/:id)
+app.delete("/api/v1/hotels/:id", hotelsController.deleteHotel);
+
 module.exports = app;
