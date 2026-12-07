@@ -14,4 +14,7 @@ app.get("/api/v1/hotels/:id{/:name}", hotelsController.getHotelById);
 // Post Request(localhost:3000/api/v1/hotels)
 app.post("/api/v1/hotels", hotelsController.createHotel);
 
+// Patch: Request(localhost:3000/api/v1/hotels/:id)
+app.patch("/api/v1/hotels/:id", hotelsController.updateHotel);
+
 module.exports = app;

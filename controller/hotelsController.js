@@ -50,4 +50,25 @@ exports.createHotel = (req, res) => {
   });
 };
 
+//PATCH : upadtingh the exiting hotel
+exports.updateHotel = (req, res) => {
+  const id = +req.params.id;
+  const hotelToUpdate = hotels.find((hotel) => hotel.id == id); //isolating the hotel object whose route parameter appeared
+
+  const body = req.body; // this is the hotel object sent by user
+  const index = hotels.indexOf(hotelToUpdate); // pick the index of hotel to be updated
+  const updatedHotel = Object.assign(hotelToUpdate, body); // common value from second object will be overwriten in the first object
+
+  hotels[index] = updatedHotel; //update the local copy of the hotel and ltter write this updated copy to the db
+
+  fs.writeFile("./data/hotels.json", JSON.stringify(hotels), () => {
+    res.status(200).json({
+      status: "success",
+      data: {
+        hotel: updatedHotel, // this is just a response per say and not actual update operation
+      },
+    });
+  });
+};
+
 // module.exports = { createHotel }; // or we can
