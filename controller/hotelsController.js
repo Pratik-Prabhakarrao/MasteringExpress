@@ -1,4 +1,5 @@
 // route handler function for get router
+const { fail } = require("assert");
 const fs = require("fs");
 
 let hotels = JSON.parse(fs.readFileSync("./data/hotels.json"));
@@ -13,9 +14,23 @@ exports.getAllHotels = (req, res) => {
   });
 };
 
+//get Hotel by Id or route parameter
 exports.getHotelById = (req, res) => {
-  console.log(req.params);
-  res.send("APi called");
+  const id = +req.params.id;
+  const hotel = hotels.find((el) => el.id == id);
+  if (!hotel) {
+    return res.status(404).json({
+      status: "fail",
+      message: `hotel with ID ${id} is not present in the database`,
+    });
+  }
+
+  res.status(200).json({
+    status: "success",
+    data: {
+      hotel,
+    },
+  });
 };
 
 //create hotel route handler function || the code was used as callback funvtion after the route address as a route handler function
