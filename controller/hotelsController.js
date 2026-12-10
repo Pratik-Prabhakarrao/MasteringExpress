@@ -27,6 +27,7 @@ exports.getById = (req, res) => {
 
   res.status(200).json({
     status: "success",
+    requestTime: req.requestedAt,
     data: {
       hotel,
     },
