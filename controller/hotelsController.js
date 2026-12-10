@@ -4,7 +4,7 @@ const fs = require("fs");
 
 let hotels = JSON.parse(fs.readFileSync("./data/hotels.json"));
 
-exports.getAllHotels = (req, res) => {
+exports.getAll = (req, res) => {
   res.status(200).json({
     status: "success",
     count: hotels.length,
@@ -15,7 +15,7 @@ exports.getAllHotels = (req, res) => {
 };
 
 //get Hotel by Id or route parameter
-exports.getHotelById = (req, res) => {
+exports.getById = (req, res) => {
   const id = +req.params.id;
   const hotel = hotels.find((el) => el.id == id);
   if (!hotel) {
@@ -34,7 +34,7 @@ exports.getHotelById = (req, res) => {
 };
 
 //create hotel route handler function || the code was used as callback funvtion after the route address as a route handler function
-exports.createHotel = (req, res) => {
+exports.create = (req, res) => {
   const newId = hotels[hotels.length - 1].id + 1; // calculating new Id
   const newHotel = Object.assign({ id: newId }, req.body); // creating a new object with name newhotel and addign a calculated id
   hotels.push(newHotel); // pushing newly created hotel object to already locaclly stored hotels array containg json object
@@ -51,7 +51,7 @@ exports.createHotel = (req, res) => {
 };
 
 //PATCH : upadtingh the exiting hotel
-exports.updateHotel = (req, res) => {
+exports.update = (req, res) => {
   const id = +req.params.id;
   const hotelToUpdate = hotels.find((hotel) => hotel.id == id); //isolating the hotel object whose route parameter appeared
 
@@ -79,7 +79,7 @@ exports.updateHotel = (req, res) => {
 };
 
 //DELETE : Deleting the hotel based on the hotel ID
-exports.deleteHotel = (req, res) => {
+exports.delete = (req, res) => {
   const id = +req.params.id;
   const hotelToDelete = hotels.find((hotel) => hotel.id == id);
 
