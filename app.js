@@ -1,6 +1,7 @@
 const { count } = require("console");
 const express = require("express");
 const hotelRouter = require("./routers/hotelsRouters");
+const userRouter = this.require("./routers/usersRouter");
 const app = express();
 
 //Middleware
@@ -19,5 +20,8 @@ app.use((req, res, next) => {
 
 //Adding routes for the app
 app.use("/api/v1/hotels", hotelRouter);
+app.use("/api/v1/users", userRouter);
+
+//Adding routes for the users
 
 module.exports = app;
