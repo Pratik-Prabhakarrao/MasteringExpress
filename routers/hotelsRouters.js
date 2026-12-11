@@ -6,6 +6,8 @@ const hotelsController = require("./../controller/hotelsController");
 const hotelRouter = express.Router(); // create a route on the hotel router
 //it returns middleware
 
+hotelRouter.param("id", hotelsController.checkHotelExists);
+
 //Route chaining
 hotelRouter
   .route("/")

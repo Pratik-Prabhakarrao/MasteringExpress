@@ -16,7 +16,7 @@ usersRouter.get("/", (req, res) => {
   res.send("Sending all users");
 });
 
-usersRouter.get("/:id/:name", (req, res) => {
+usersRouter.get("/:id", (req, res) => {
   res.send("sending user with ID :" + req.params.id);
 });
 

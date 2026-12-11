@@ -4,6 +4,19 @@ const fs = require("fs");
 
 let hotels = JSON.parse(fs.readFileSync("./data/hotels.json"));
 
+// creating single middleware which check if the
+exports.checkHotelExists = (req, res, next, value, name) => {
+  const hotel = hotels.find((hotel) => hotel.id == +value);
+
+  if (!hotel) {
+    return res.status(404).json({
+      status: fail,
+      message: `the hotel with ID ${value} dosen't exist`,
+    });
+  }
+  next();
+};
+
 exports.getAll = (req, res) => {
   res.status(200).json({
     status: "success",
@@ -18,12 +31,6 @@ exports.getAll = (req, res) => {
 exports.getById = (req, res) => {
   const id = +req.params.id;
   const hotel = hotels.find((el) => el.id == id);
-  if (!hotel) {
-    return res.status(404).json({
-      status: "fail",
-      message: `hotel with ID ${id} is not present in the database`,
-    });
-  }
 
   res.status(200).json({
     status: "success",
@@ -56,13 +63,6 @@ exports.update = (req, res) => {
   const id = +req.params.id;
   const hotelToUpdate = hotels.find((hotel) => hotel.id == id); //isolating the hotel object whose route parameter appeared
 
-  if (!hotelToUpdate) {
-    return res.status(404).json({
-      status: "fail",
-      message: "the hotel you are trying to delete does not exist",
-    });
-  }
-
   const body = req.body; // this is the hotel object sent by user
   const index = hotels.indexOf(hotelToUpdate); // pick the index of hotel to be updated
   const updatedHotel = Object.assign(hotelToUpdate, body); // common value from second object will be overwriten in the first object
@@ -82,14 +82,7 @@ exports.update = (req, res) => {
 //DELETE : Deleting the hotel based on the hotel ID
 exports.delete = (req, res) => {
   const id = +req.params.id;
-  const hotelToDelete = hotels.find((hotel) => hotel.id == id);
-
-  if (!hotelToDelete) {
-    return res.status(404).json({
-      status: fail,
-      message: "the hotel dosen't exist",
-    });
-  }
+  const hotelToDelete = hotels.find((hotel) => hotel.id == id); // need this because we are sending it in the data
 
   const index = hotels.indexOf(hotelToDelete);
 

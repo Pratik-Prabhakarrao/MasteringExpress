@@ -1,10 +1,11 @@
 const { count } = require("console");
 const express = require("express");
 const hotelRouter = require("./routers/hotelsRouters");
-const userRouter = this.require("./routers/usersRouter");
+const userRouter = require("./routers/usersRouter");
 const app = express();
 
 //Middleware
+
 const logger = (req, res, next) => {
   console.log(`${req.method}:${req.url}`);
   next();
