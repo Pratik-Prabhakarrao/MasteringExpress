@@ -12,7 +12,7 @@ hotelRouter.param("id", hotelsController.checkHotelExists);
 hotelRouter
   .route("/")
   .get(hotelsController.getAll)
-  .post(hotelsController.create);
+  .post(hotelsController.validatePostBody, hotelsController.create);
 
 hotelRouter
   .route("/:id")

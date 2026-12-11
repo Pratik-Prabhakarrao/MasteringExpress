@@ -17,6 +17,24 @@ exports.checkHotelExists = (req, res, next, value, name) => {
   next();
 };
 
+// creating middleware to check if the req body is valid while we receive the create request
+exports.validatePostBody = (req, res, next) => {
+  const body = req.body;
+  if (!body) {
+    return res.status(400).json({
+      status: "fail",
+      message: "request does not contain body ",
+    });
+  }
+  if (!body.name || !body.city || !body.price) {
+    return res.status(400).json({
+      status: "fail",
+      message: "request body does not contain the valid hotel object",
+    });
+  }
+  next();
+};
+
 exports.getAll = (req, res) => {
   res.status(200).json({
     status: "success",
