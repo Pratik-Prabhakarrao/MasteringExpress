@@ -13,6 +13,7 @@ const logger = (req, res, next) => {
 
 // Using middleware
 app.use(express.json());
+app.use(express.static("./public")); // middleware to serve the static files
 app.use(logger); // using the middleware
 app.use((req, res, next) => {
   req.requestedAt = new Date().toISOString();
